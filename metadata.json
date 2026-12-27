@@ -1,0 +1,6 @@
+{
+  "name": "WOODMONK – Custom Laser Engraving & Personalised Gifts",
+  "description": "Premium e-commerce and custom laser engraving studio for personalised wooden photo engraving, nameplates, corporate gifting, slate, MDF, leather, and coated metal engraving.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

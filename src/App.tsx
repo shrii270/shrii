@@ -14,6 +14,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { OrderTrackingModal } from './components/OrderTrackingModal';
 import { AdminDashboard } from './components/AdminDashboard';
+import { LoginModal } from './components/LoginModal';
 import { PolicyModal } from './components/PolicyModal';
 import { Footer } from './components/Footer';
 import { MessageSquare } from 'lucide-react';
@@ -26,11 +27,15 @@ export default function App() {
   const [enquiries, setEnquiries] = useState<CustomEnquiry[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
 
+  // User & Admin Session State
+  const [customerUser, setCustomerUser] = useState<{ name: string; mobile: string } | null>(null);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+
   // Modals state
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isTrackingOpen, setIsTrackingOpen] = useState(false);
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [activePolicy, setActivePolicy] = useState<'privacy' | 'shipping' | 'return' | 'terms' | null>(null);
   const [checkoutDiscount, setCheckoutDiscount] = useState(0);
 
@@ -72,6 +77,8 @@ export default function App() {
   const handleSubmitEnquiry = (enquiryData: Omit<CustomEnquiry, 'id' | 'createdAt' | 'status'>) => {
     const newEnquiry: CustomEnquiry = {
       ...enquiryData,
+      customerName: customerUser ? customerUser.name : enquiryData.customerName,
+      mobile: customerUser ? customerUser.mobile : enquiryData.mobile,
       id: `WM-ENQ-${Math.floor(1000 + Math.random() * 9000)}`,
       status: 'Pending Quote',
       createdAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
@@ -109,6 +116,8 @@ export default function App() {
         setIsTrackingOpen={setIsTrackingOpen}
         isAdminOpen={isAdminOpen}
         setIsAdminOpen={setIsAdminOpen}
+        setIsLoginOpen={setIsLoginOpen}
+        customerUser={customerUser}
       />
 
       {/* Main Content Area */}
@@ -188,7 +197,7 @@ export default function App() {
 
       {/* Floating WhatsApp Quick Action Button */}
       <a
-        href="https://wa.me/919687027087?text=Hello%20Woodmonk,%20I%20have%20an%20enquiry%20regarding%20custom%20laser%20engraving."
+        href="https://wa.me/919657027087?text=Hello%20Woodmonk,%20I%20have%20an%20enquiry%20regarding%20custom%20laser%20engraving."
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-full shadow-2xl transition-all hover:scale-110 flex items-center justify-center"
@@ -227,6 +236,22 @@ export default function App() {
         onClose={() => setIsTrackingOpen(false)}
         orders={orders}
         enquiries={enquiries}
+      />
+
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+        customerUser={customerUser}
+        onCustomerLogin={(name, mobile) => {
+          setCustomerUser({ name, mobile });
+          setIsAdminOpen(false);
+        }}
+        onAdminLogin={() => {
+          setIsAdminOpen(true);
+        }}
+        onLogout={() => {
+          setCustomerUser(null);
+        }}
       />
 
       <PolicyModal

@@ -55,7 +55,7 @@ export const CustomStudio: React.FC<CustomStudioProps> = ({ onSubmitEnquiry }) =
     const text = encodeURIComponent(
       `Hello Woodmonk! I want to place a Custom Engraving Order.\nName: ${customerName}\nCategory: ${category}\nMaterial: ${material}\nSize: ${size}\nCustom Text: ${customText}\nLocation: ${deliveryLocation}`
     );
-    window.open(`https://wa.me/919687027087?text=${text}`, '_blank');
+    window.open(`https://wa.me/919657027087?text=${text}`, '_blank');
   };
 
   return (

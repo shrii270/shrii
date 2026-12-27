@@ -55,7 +55,7 @@ export const SolapurExpress: React.FC = () => {
             </li>
           </ul>
           <a
-            href="https://wa.me/919687027087?text=Hello%20Woodmonk,%20I%20want%20to%20check%204-hour%20express%20engraving%20availability%20in%20Solapur."
+            href="https://wa.me/919657027087?text=Hello%20Woodmonk,%20I%20want%20to%20check%204-hour%20express%20engraving%20availability%20in%20Solapur."
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3.5 bg-[#d4af37] hover:bg-[#c29f2f] text-[#2c1810] font-bold rounded-xl text-xs transition-colors block text-center"

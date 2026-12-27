@@ -188,7 +188,7 @@ export default function App() {
 
       {/* Floating WhatsApp Quick Action Button */}
       <a
-        href="https://wa.me/919687027087?text=Hello%20Woodmonk,%20I%20have%20an%20enquiry%20regarding%20custom%20laser%20engraving."
+        href="https://wa.me/919657027087?text=Hello%20Woodmonk,%20I%20have%20an%20enquiry%20regarding%20custom%20laser%20engraving."
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-full shadow-2xl transition-all hover:scale-110 flex items-center justify-center"

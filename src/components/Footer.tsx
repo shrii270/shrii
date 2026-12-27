@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openPolicy }) => {
           </p>
           <div className="flex items-center gap-3 pt-2">
             <a
-              href="https://wa.me/919687027087"
+              href="https://wa.me/919657027087"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 bg-[#3a1d13] hover:bg-[#4a271a] text-[#d4af37] rounded-xl flex items-center justify-center transition-colors"
@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openPolicy }) => {
             </div>
             <div className="flex items-center gap-2.5">
               <Phone size={16} className="text-[#d4af37] shrink-0" />
-              <span>+91 9687027087</span>
+              <span>+91 9657027087</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Mail size={16} className="text-[#d4af37] shrink-0" />
